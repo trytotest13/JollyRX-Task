@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JollyRx Storefront — Local Demo</title>
+  <link rel="stylesheet" href="/commerce/THEME.css">
+  <style>
+    /* Demo-only layout; everything brand-specific lives in THEME.css */
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f6f8f7; color: #123; }
+    header { background: #0b6e4f; color: #fff; padding: 16px 24px; }
+    main { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+    .product { background: #fff; border: 1px solid #e3e8e5; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+    .product h2 { margin: 0 0 4px; font-size: 18px; }
+    .product .meta { color: #567; font-size: 14px; }
+    /* Deliberately present in DOM — must be hidden by THEME.css (Test 7) */
+    .price { color: #c00; font-weight: 700; }
+    .add-to-cart { display: inline-block; padding: 8px 14px; background: #ddd; border: 0; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <header><strong>JollyRx</strong> — Contract Manufacturing Marketplace (local demo)</header>
+  <main>
+    <p>Public catalog. Only Node ID, Dosage Form, Certification, MOQ shown. Price/cart markup exists in the DOM but is hidden by THEME.css.</p>
+
+    <div class="product" data-node-id="NODE-BD-01">
+      <h2>NODE-BD-01</h2>
+      <div class="meta">Paracetamol 500mg · Tablet · WHO-GMP · MOQ 100,000</div>
+      <div class="price">$0.00</div>
+      <button class="add-to-cart" type="button">Add to Cart</button>
+    </div>
+
+    <div class="product" data-node-id="NODE-GJ-02">
+      <h2>NODE-GJ-02</h2>
+      <div class="meta">Amoxicillin · Capsule · Schedule M · MOQ 250,000</div>
+      <div class="price">$0.00</div>
+      <button class="add-to-cart" type="button">Add to Cart</button>
+    </div>
+
+    <div class="product" data-node-id="NODE-MH-03">
+      <h2>NODE-MH-03</h2>
+      <div class="meta">Ceftriaxone 1g · Injectable · WHO-GMP · MOQ 50,000</div>
+      <div class="price">$0.00</div>
+      <button class="add-to-cart" type="button">Add to Cart</button>
+    </div>
+  </main>
+
+  <script>
+    /* Point the modal at the local mock API (same contract as Deluge rfqIngest) */
+    window.JOLLYRX_CONFIG = {
+      endpoint: "http://127.0.0.1:8787/api/rfqIngest",
+      token: "demo-token"
+    };
+  </script>
+  <script src="/commerce/RFQ_MODAL.js"></script>
+</body>
+</html>

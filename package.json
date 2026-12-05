@@ -1,0 +1,12 @@
+{
+  "name": "jollyrx",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JollyRx — B2B pharma CDMO prototype: Zoho Creator plant vault + Zoho Commerce masked storefront with RFQ flow. Local working slice ships a same-contract mock API + demo storefront.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test:api": "node tests/api.test.mjs",
+    "test:viewport": "node tests/viewport.test.mjs"
+  }
+}

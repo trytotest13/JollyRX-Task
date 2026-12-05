@@ -1,0 +1,90 @@
+/* ============================================================
+ * JollyRx storefront theme (Graphify N3/N4)
+ * Scoped, namespaced selectors only. No global resets.
+ * ============================================================ */
+
+/* 1. Hide retail chrome on ALL page templates (list, detail, search) */
+.price,
+.product-price,
+.add-to-cart,
+.addtocart,
+.cart-icon,
+.cart-total {
+    display: none !important;
+}
+
+/* 2. RFQ button (injected next to product title) */
+.jollyrx-rfq-btn {
+    display: inline-block;
+    margin: 12px 0;
+    padding: 12px 20px;
+    background: #0b6e4f;
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* 3. Modal overlay — mounted on <body>, z-index above theme */
+.jollyrx-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.jollyrx-modal {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    width: min(420px, 92vw);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    font-family: inherit;
+}
+
+.jollyrx-modal h3 { margin: 0 0 4px; font-size: 18px; }
+.jollyrx-modal .jollyrx-node { color: #666; font-size: 13px; margin-bottom: 16px; }
+
+.jollyrx-form-group { margin-bottom: 12px; }
+.jollyrx-form-group label { display: block; font-size: 13px; margin-bottom: 4px; }
+.jollyrx-form-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.jollyrx-error { color: #d32f2f; font-size: 12px; min-height: 16px; margin: 2px 0 8px; }
+
+.jollyrx-modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+.jollyrx-modal-actions button { padding: 10px 16px; border-radius: 6px; cursor: pointer; }
+.jollyrx-submit { background: #0b6e4f; color: #fff; border: 0; }
+.jollyrx-cancel { background: #eee; color: #333; border: 0; }
+.jollyrx-submit[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+/* 4. Success / failure toast */
+.jollyrx-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #123; color: #fff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    z-index: 10000;
+    font-size: 14px;
+}
+
+/* 5. Mobile (375px) — modal fully usable */
+@media (max-width: 375px) {
+    .jollyrx-modal { padding: 16px; }
+    .jollyrx-modal-actions { flex-direction: column; }
+    .jollyrx-modal-actions button { width: 100%; }
+}

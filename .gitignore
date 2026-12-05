@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Graphify artifacts (regenerable)
+graphify-out/
+
+# Internal AI working files — continuity only, NOT part of the submission
+HANDOFF.md
+GRAPHIFY.md
+ZOHO_RUNBOOK.md
+Guidelines What to do, how to do .txt
+tests/screenshots/
+
+# Env / secrets
+.env
+.env.*
+*.token
+
+# Logs / temp
+*.log
+tmp/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

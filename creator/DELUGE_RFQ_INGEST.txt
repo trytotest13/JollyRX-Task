@@ -1,0 +1,85 @@
+/* ============================================================
+ * JollyRx — rfqIngest  (Graphify N5)
+ *
+ * Standalone (Deluge) function. Publish via:
+ *   Creator → Extensions → REST API → function rfqIngest
+ * Response format: JSON. The public endpoint + auth token come from
+ * that publishing screen — fill them into commerce/RFQ_MODAL.js.
+ *
+ * Incoming payload (JSON):
+ *   {"node_id":"NODE-GJ-02","buyer_name":"Acme","email":"a@b.com","target_qty":50000}
+ *
+ * Returns 200 (inserted) or 400/409/500 with {status, error}.
+ * ============================================================ */
+
+response = Map();
+try {
+
+    /* 1. Required fields present */
+    if (node_id == null || buyer_name == null || email == null || target_qty == null) {
+        response.put("status", 400);
+        response.put("error", "missing_fields");
+        return response;
+    }
+
+    /* 2. Email format (light check) */
+    if (!email.contains("@") || !email.contains(".")) {
+        response.put("status", 400);
+        response.put("error", "invalid_email");
+        return response;
+    }
+
+    /* 3. Qty must parse as number and be > 0 (rejects "abc", 0, -5) */
+    try {
+        qty = target_qty.toLong();
+    } catch (e) {
+        response.put("status", 400);
+        response.put("error", "invalid_qty");
+        return response;
+    }
+    if (qty <= 0) {
+        response.put("status", 400);
+        response.put("error", "invalid_qty");
+        return response;
+    }
+
+    /* 4. Node ID must exist in Plants */
+    plants = zoho.creator.getRecords("JollyRx_Vault", "Plants", 1, 1,
+        "Masked_Node_ID == '" + node_id + "'");
+    if (plants.size() == 0) {
+        response.put("status", 400);
+        response.put("error", "unknown_node_id");
+        return response;
+    }
+    plantRec = plants.get(0);
+
+    /* 5. Idempotency: same email + node within 60s → reject duplicate */
+    cutoff = zoho.currentdatetime.addSeconds(-60).toString("yyyy-MM-dd'T'HH:mm:ss");
+    dup = zoho.creator.getRecords("JollyRx_Vault", "RFQ_Inquiries", 1, 1,
+        "Email == '" + email + "' && Node_ID == " + plantRec.get("ID") +
+        " && Created_Time > '" + cutoff + "'");
+    if (dup.size() > 0) {
+        response.put("status", 409);
+        response.put("error", "duplicate_request");
+        return response;
+    }
+
+    /* 6. Insert inquiry */
+    inquiry = zoho.creator.createRecord("JollyRx_Vault", "RFQ_Inquiries", {
+        "Buyer_Name": buyer_name,
+        "Email": email,
+        "Target_Qty": qty,
+        "Node_ID": plantRec.get("ID"), /* lookup field accepts record ID */
+        "Status": "New"
+    });
+
+    response.put("status", 200);
+    response.put("message", "rfq_received");
+    response.put("inquiry_id", inquiry.get("ID"));
+
+} catch (e) {
+    response.put("status", 500);
+    response.put("error", e.toString());
+}
+
+return response;

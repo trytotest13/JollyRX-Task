@@ -1,0 +1,21 @@
+/* ============================================================
+ * JollyRx — Auto Node ID  (Graphify N2)
+ * Form workflow on Plants: Actions → Workflow → on Add (before save).
+ * Runs only when Masked_Node_ID is empty; the field is then treated
+ * as immutable (manual edits blocked).
+ * ============================================================ */
+
+if (Masked_Node_ID == null || Masked_Node_ID == "") {
+
+    /* Global sequential counter across all plants; state code embedded
+       for human readability. Zero-padded to 2 digits. */
+    existing = zoho.creator.getRecords("JollyRx_Vault", "Plants", 1, 200);
+    seq = existing.size() + 1;
+    tag = seq < 10 ? "0" + seq.toString() : seq.toString();
+    Masked_Node_ID = "NODE-" + State.toUpperCase() + "-" + tag;
+
+    /* Uniqueness guard: because seq derives from the full record count,
+       a collision is unlikely; if one ever occurs, the form save will
+       fail on the unique constraint (set one on Masked_Node_ID) and the
+       operator increments seq manually once. */
+}
